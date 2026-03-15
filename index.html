@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <section class="browser-panel">
+      <header class="browser-header">
+        <div class="nav-buttons">
+          <button id="backBtn" title="Back">Back</button>
+          <button id="forwardBtn" title="Forward">Forward</button>
+          <button id="refreshBtn" title="Refresh">Refresh</button>
+        </div>
+        <input id="urlInput" type="text" placeholder="Enter URL (example: wikipedia.org)" />
+        <button id="goBtn" class="primary">Go</button>
+      </header>
+
+      <div class="browser-actions">
+        <button id="pinPageBtn">Pin Page</button>
+        <button id="saveLoginBtn">Save Login</button>
+        <button id="autofillLoginBtn">Autofill Login</button>
+        <button id="settingsBtn">Settings</button>
+      </div>
+
+      <div class="pinned-strip">
+        <span class="pinned-label">Pinned:</span>
+        <div id="pinnedPages" class="pinned-pages"></div>
+      </div>
+
+      <div class="tab-strip" id="tabBar"></div>
+
+      <div class="webview-wrap" id="webviewContainer"></div>
+    </section>
+
+    <aside class="chat-panel">
+      <header class="chat-header">
+        <h1>Study Assistant</h1>
+        <p>Ask questions about the current page.</p>
+      </header>
+
+      <div class="quick-actions">
+        <button id="summarizeBtn">Summarize Page</button>
+        <button id="simpleBtn">Explain Simply</button>
+        <button id="quizBtn">Generate Quiz</button>
+        <button id="readPageBtn">Read Page Aloud</button>
+        <button id="stopReadBtn">Stop Reading</button>
+      </div>
+
+      <main id="chatMessages" class="chat-messages"></main>
+
+      <footer class="chat-input-wrap">
+        <textarea id="questionInput" rows="3" placeholder="Ask about this page..."></textarea>
+        <div class="composer-actions">
+          <button id="selectionBtn">Ask About Selection</button>
+          <button id="saveNoteBtn">Save Last AI As Note</button>
+          <button id="sendBtn" class="primary">Send</button>
+        </div>
+      </footer>
+    </aside>
+  </div>
+
+  <div id="credentialModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Save Login Details</h2>
+      <p>Credentials are saved locally on this device.</p>
+      <label for="credDomainInput">Site</label>
+      <input id="credDomainInput" type="text" placeholder="example.com" />
+      <label for="credUsernameInput">Username / Email</label>
+      <input id="credUsernameInput" type="text" placeholder="you@example.com" />
+      <label for="credPasswordInput">Password</label>
+      <input id="credPasswordInput" type="password" placeholder="Password" />
+      <div class="modal-actions">
+        <button id="saveCredentialConfirmBtn" class="primary">Save</button>
+        <button id="saveCredentialCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="autofillPrompt" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Saved Login Found</h2>
+      <p id="autofillPromptText">Use your saved login on this page?</p>
+      <div class="modal-actions">
+        <button id="autofillUseBtn" class="primary">Fill Login</button>
+        <button id="autofillDismissBtn">Not Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="browser.js"></script>
+  <script src="ai.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

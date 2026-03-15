@@ -1,0 +1,56 @@
+{
+  "name": "study-assistant",
+  "version": "1.0.0",
+  "description": "Study Assistant desktop app for browsing webpages and asking AI questions.",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "kill:app": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Get-Process StudyAssistant -ErrorAction SilentlyContinue | Stop-Process -Force\"",
+    "clean:dist": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"if (Test-Path dist) { Remove-Item dist -Recurse -Force }\"",
+    "build": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Get-Process StudyAssistant -ErrorAction SilentlyContinue | Stop-Process -Force; if (Test-Path dist) { Remove-Item dist -Recurse -Force }\" && electron-builder --win nsis",
+    "build:cmd": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Get-Process StudyAssistant -ErrorAction SilentlyContinue | Stop-Process -Force; if (Test-Path dist) { Remove-Item dist -Recurse -Force }\" && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "openai": "^4.104.0"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.studyassistant.desktop",
+    "productName": "StudyAssistant",
+    "artifactName": "StudyAssistantSetup-${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "signAndEditExecutable": false,
+      "verifyUpdateCodeSignature": false,
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "StudyAssistant"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "browser.js",
+      "ai.js",
+      "index.html",
+      "style.css",
+      "settings.html",
+      "settings.js"
+    ]
+  }
+}

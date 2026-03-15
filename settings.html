@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Assistant Settings</title>
+  <style>
+    :root {
+      --bg: #f9f8f3;
+      --panel: #ffffff;
+      --ink: #1f2330;
+      --muted: #60657a;
+      --border: #d8d6cd;
+      --accent: #1f6feb;
+      --ok: #117a3b;
+      --warn: #a1282d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      padding: 9px 14px;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: #0f54bd;
+      color: #fff;
+    }
+
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ok);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Settings</h1>
+    <p>Save your OpenAI API key locally for this app only.</p>
+
+    <label for="apiKeyInput">OpenAI API Key</label>
+    <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" />
+
+    <div class="row">
+      <button id="saveBtn" class="primary">Save</button>
+      <button id="closeBtn">Close</button>
+    </div>
+
+    <div id="status"></div>
+  </main>
+
+  <script src="settings.js"></script>
+</body>
+</html>
